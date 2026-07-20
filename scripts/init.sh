@@ -51,6 +51,7 @@ su - steam -c "cd /home/steam/server && \
     SERVER_ID='${SERVER_ID}' \
     CROSS_SERVER_MAIN_PORT='${CROSS_SERVER_MAIN_PORT}' \
     CROSS_SERVER_CONNECT='${CROSS_SERVER_CONNECT}' \
+    MOD_LIST='${MOD_LIST}' \
     ./start.sh" &
 
 killpid="$!"

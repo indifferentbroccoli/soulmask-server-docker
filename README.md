@@ -155,6 +155,10 @@ Usage is documented in `Readme.txt` in the same directory. This is useful for mi
 
 ---
 
+## Server Mods
+
+To add mods to the server set env "MOD_LIST" to a comma seperated string such as "111111,222222,333333"
+
 ## Game Maintenance (Echo Port)
 
 Connect via Telnet for live server administration:

@@ -23,6 +23,7 @@ SERVER_NAME="${SERVER_NAME:-Soulmask Dedicated Server}"
 LISTEN_ADDRESS="${LISTEN_ADDRESS:-0.0.0.0}"
 BACKUP_INTERVAL="${BACKUP_INTERVAL:-900}"
 SAVING_INTERVAL="${SAVING_INTERVAL:-600}"
+MOD_LIST="${MOD_LIST}"
 
 # Locate the server launch script
 EXEC="$SERVER_FILES/WSServer.sh"
@@ -49,6 +50,7 @@ LAUNCH_ARGS="${GAME_WORLD} \
 -QueryPort=${QUERY_PORT} \
 -EchoPort=${ECHO_PORT} \
 -online=Steam \
+-mods=${MOD_LIST} \
 -forcepassthrough"
 
 if [ -n "${SERVER_PASSWORD}" ]; then
