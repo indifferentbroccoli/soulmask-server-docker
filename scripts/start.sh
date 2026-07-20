@@ -50,7 +50,7 @@ LAUNCH_ARGS="${GAME_WORLD} \
 -QueryPort=${QUERY_PORT} \
 -EchoPort=${ECHO_PORT} \
 -online=Steam \
--mod=${MOD_LIST} \
+-mod=\"${MOD_LIST}\" \
 -forcepassthrough"
 
 if [ -n "${SERVER_PASSWORD}" ]; then
