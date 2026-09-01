@@ -77,6 +77,7 @@ The server files are downloaded automatically on first start and updated on ever
 | `SERVER_ID`               | *(unset)*                  | Unique integer ID for this server instance. Required for cross-map; each server must have a different value       |
 | `CROSS_SERVER_MAIN_PORT`  | *(unset)*                  | **Main server only.** Broadcast port child servers connect to (e.g. `20000`)                                      |
 | `CROSS_SERVER_CONNECT`    | *(unset)*                  | **Child server only.** `host:port` of the main server's broadcast port (e.g. `soulmask-map1:20000`)               |
+| `MOD_IDS`                 | *(empty)*                  | Comma-separated Steam Workshop mod IDs (e.g. `3324057706,3330908154`).                   |
 
 ---
 

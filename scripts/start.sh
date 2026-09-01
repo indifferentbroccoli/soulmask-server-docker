@@ -80,4 +80,9 @@ if [ -n "${CROSS_SERVER_CONNECT}" ]; then
     LogInfo "Cross-server:     connecting to main at ${CROSS_SERVER_CONNECT}"
 fi
 
+if [ -n "${MOD_IDS}" ]; then
+    LAUNCH_ARGS="${LAUNCH_ARGS} -mod=\"${MOD_IDS}\""
+    LogInfo "Mods:             ${MOD_IDS}"
+fi
+
 eval exec "$EXEC" "$LAUNCH_ARGS"
