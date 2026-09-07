@@ -81,7 +81,7 @@ if [ -n "${CROSS_SERVER_CONNECT}" ]; then
 fi
 
 if [ -n "${MOD_IDS}" ]; then
-    LAUNCH_ARGS="${LAUNCH_ARGS} -mod=\"${MOD_IDS}\""
+    LAUNCH_ARGS="${LAUNCH_ARGS} -mod=\\\"${MOD_IDS}\\\""
     LogInfo "Mods:             ${MOD_IDS}"
 fi
 
