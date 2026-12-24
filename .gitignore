@@ -1,2 +1,5 @@
 .env
 server-files/
+
+/world-backups/
+/server-files-map1/

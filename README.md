@@ -45,6 +45,39 @@ The server files are downloaded automatically on first start and updated on ever
 
 ---
 
+## Opt-in standalone update monitoring
+
+For a standalone server, use the alternate Compose file on its own. Copy
+`.env.example` to `.env`, configure the server, and leave `UPDATE_ON_START=true`.
+
+```bash
+docker compose -f compose.standalone-updates.yml up -d
+```
+
+This uses the same `./server-files-map1` directory as the default Compose
+file. Stop the original standalone deployment before switching. The alternate
+file keeps the Echo port on the Compose network for the updater.
+
+The updater checks the public Linux depot every 15 minutes through the
+[SteamCMD metadata API](https://www.steamcmd.net/). When the installed manifest
+differs, it queries the server for its player count. Soulmask displays its
+shutdown countdown in-game. The updater allows five minutes when players
+are online and 30 seconds when the server is empty. A failed player query
+defers the update.
+
+Docker restarts the server after Soulmask saves and exits. Startup archives
+`WS/Saved` in `./world-backups` before running the existing installer. A backup
+failure blocks installation. Backups are retained until removed manually.
+
+Set both `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `.env` to receive update
+confirmations. The monitor confirms the installed manifest and checks that the
+server responds before sending a notification. Delivery failures are retried
+and the monitor can continue checking for updates.
+
+Use the default Compose file for cross-map clusters.
+
+---
+
 ## Ports
 
 | Port  | Protocol | Description                     |

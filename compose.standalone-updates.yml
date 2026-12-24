@@ -1,0 +1,38 @@
+# Opt-in standalone configuration. Use this file on its own.
+services:
+  soulmask-map1:
+    image: indifferentbroccoli/soulmask-server-docker
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 60s
+    env_file: .env
+    ports:
+      - "${GAME_PORT:-8777}:${GAME_PORT:-8777}/udp"
+      - "${QUERY_PORT:-27015}:${QUERY_PORT:-27015}/udp"
+    entrypoint: ["/bin/sh", "/update-entrypoint.sh"]
+    volumes:
+      - ./server-files-map1:/home/steam/server-files
+      - ./scripts/update-entrypoint.sh:/update-entrypoint.sh:ro
+      - ./world-backups:/world-backups
+      - update-state:/update-state:ro
+
+  soulmask-updater:
+    image: python:3.13-slim
+    restart: unless-stopped
+    depends_on:
+      - soulmask-map1
+    environment:
+      QUERY_PORT: "${QUERY_PORT:-27015}"
+      ECHO_PORT: "${ECHO_PORT:-18888}"
+      UPDATE_ON_START: "${UPDATE_ON_START:-true}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+      TELEGRAM_CHAT_ID: "${TELEGRAM_CHAT_ID:-}"
+    entrypoint: ["python", "-u", "/app/update-monitor.py"]
+    volumes:
+      - ./scripts/update-monitor.py:/app/update-monitor.py:ro
+      - ./server-files-map1:/server-files:ro
+      - ./world-backups:/world-backups:ro
+      - update-state:/update-state
+
+volumes:
+  update-state:
